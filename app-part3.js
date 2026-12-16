@@ -2,7 +2,7 @@
    APP PART 3 — Top Up, QRIS (KiPay), Admin Token Management
    ============================================================ */
 
-const BACKEND_URL = 'http://localhost:3001';
+const BACKEND_URL = 'https://promair-backend-production.up.railway.app';
 
 let selectedTopup = null;
 let selectedMethod = 'qris';
