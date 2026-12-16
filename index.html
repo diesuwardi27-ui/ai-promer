@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0f0f13">
+<title>AI Promair · Panel</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ========== SVG Sprite (ikon global) ========== -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="ic-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></symbol>
+  <symbol id="ic-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></symbol>
+  <symbol id="ic-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2" stroke="currentColor" stroke-width="2" fill="none"/><path d="M8 10V7a4 4 0 018 0v3" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+  <symbol id="ic-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2" fill="none"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="ic-pencil" viewBox="0 0 24 24"><path d="M4 20h4l11-11-4-4L4 16v4z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-bell" viewBox="0 0 24 24"><path d="M6 10a6 6 0 1112 0c0 5 2 6 2 6H4s2-1 2-6z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/><path d="M10 20a2 2 0 004 0" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+  <symbol id="ic-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10a1 1 0 01-1 1h-5v-7H9v7H4a1 1 0 01-1-1z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-cart" viewBox="0 0 24 24"><path d="M3 4h2l3 12h11l3-9H6" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/><circle cx="9" cy="20" r="1.5" fill="currentColor"/><circle cx="17" cy="20" r="1.5" fill="currentColor"/></symbol>
+  <symbol id="ic-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 109-9 9 9 0 00-6 2.5M3 4v5h5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M12 8v4l3 2" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="ic-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="ic-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5" stroke="currentColor" stroke-width="2" fill="none"/><path d="M2 20c0-3.5 3.5-6 7-6s7 2.5 7 6" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="17" cy="9" r="2.5" stroke="currentColor" stroke-width="2" fill="none"/><path d="M16 14c3 0 6 2 6 5" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+  <symbol id="ic-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2" stroke="currentColor" stroke-width="2" fill="none"/><path d="M2 10h20" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="ic-report" viewBox="0 0 24 24"><path d="M4 4h16v16H4z" stroke="currentColor" stroke-width="2" fill="none"/><path d="M8 14h2M12 10h2M16 16h2" stroke="currentColor" stroke-width="2"/></symbol>
+  <symbol id="ic-shield" viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 9-8 10-4.5-1-8-5-8-10V6z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3" stroke="currentColor" stroke-width="2" fill="none"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+  <symbol id="ic-syslog" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="ic-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" fill="none"/><path d="M9 9a3 3 0 016 0c0 2-3 2-3 4M12 17h.01" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="ic-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="ic-logout" viewBox="0 0 24 24"><path d="M10 4H5a1 1 0 00-1 1v14a1 1 0 001 1h5M15 8l4 4-4 4M19 12H9" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-arrow" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-moon" viewBox="0 0 24 24"><path d="M20 14a8 8 0 11-10-10 7 7 0 1010 10z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-sound" viewBox="0 0 24 24"><path d="M4 9h3l5-4v14l-5-4H4z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/><path d="M16 8a4 4 0 010 8M19 5a8 8 0 010 14" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="ic-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" fill="none"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="ic-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2" fill="none"/></symbol>
+  <symbol id="ic-eyeoff" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7c2 0 4 .5 5.5 1.5M22 12s-4 7-10 7c-2 0-4-.5-5.5-1.5M3 3l18 18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="ic-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M21 4v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="ic-send" viewBox="0 0 24 24"><path d="M2 21l21-9L2 3v7l15 2-15 2z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></symbol>
+  <symbol id="ic-chat" viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-check" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="ic-edit" viewBox="0 0 24 24"><path d="M4 20h4l11-11-4-4L4 16v4z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/></symbol>
+</svg>
+
+<!-- ========== Navbar ========== -->
+<nav class="navbar">
+  <div class="nav-brand">
+    <div class="logo-dot">AI</div>
+    <span>Promair</span>
+    <span class="role-badge" id="roleBadge" style="display:none;"></span>
+  </div>
+  <button class="hamburger" id="hamburgerBtn" aria-label="Menu">
+    <svg class="ic ic-menu"><use href="#ic-menu"/></svg>
+    <span class="notif-dot" id="notifDot"></span>
+  </button>
+</nav>
+
+<!-- ========== Drawer Overlay ========== -->
+<div class="drawer-overlay" id="drawerOverlay"></div>
+
+<!-- ========== Drawer ========== -->
+<aside class="drawer" id="drawer">
+  <div class="drawer-header">
+    <div class="profile-block">
+      <div class="profile-avatar-wrap" id="avatarWrap">
+        <div class="profile-avatar" id="drawerAvatar">?</div>
+        <div class="avatar-edit"><svg class="ic ic-xs"><use href="#ic-pencil"/></svg></div>
+      </div>
+      <div class="profile-userinfo">
+        <div class="u-name" id="drawerUserName">—</div>
+        <div class="u-role" id="drawerUserRole">—</div>
+      </div>
+      <button class="drawer-close" id="drawerClose">
+        <svg class="ic ic-sm"><use href="#ic-close"/></svg>
+      </button>
+    </div>
+    <div class="upload-hint">Tap foto untuk ganti</div>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-footer">AI Promair · v1.0.0</div>
+</aside>
+
+<!-- Hidden file input -->
+<input type="file" id="avatarFileInput" accept="image/*">
+
+<!-- ========== Modal: Preview Avatar ========== -->
+<div class="modal-overlay" id="avatarModal">
+  <div class="modal">
+    <h3>Preview Foto Profil</h3>
+    <div class="preview-wrap" id="avatarPreview">?</div>
+    <div class="modal-actions">
+      <button class="modal-btn cancel" id="cancelAvatar">Batal</button>
+      <button class="modal-btn confirm" id="confirmAvatar">Simpan</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== Modal: Konfirmasi Top Up ========== -->
+<div class="modal-overlay" id="topupModal">
+  <div class="modal topup-modal">
+    <div class="reset-icon">
+      <svg viewBox="0 0 24 24" class="ic-reset"><use href="#ic-plus"/></svg>
+    </div>
+    <h3>Konfirmasi Top Up</h3>
+    <div class="topup-summary">
+      <div class="ts-row"><span>Paket</span><strong id="tsPlan">—</strong></div>
+      <div class="ts-row"><span>Token</span><strong id="tsTokens">—</strong></div>
+      <div class="ts-row"><span>Metode</span><strong id="tsMethod">—</strong></div>
+      <div class="ts-row total"><span>Total Bayar</span><strong id="tsPrice">—</strong></div>
+    </div>
+    <p class="reset-desc" style="margin-top:12px;">
+      Setelah konfirmasi, sistem akan membuat kode QRIS pembayaran.
+      Token ditambahkan otomatis setelah pembayaran sukses.
+    </p>
+    <div class="modal-actions">
+      <button class="modal-btn cancel" id="cancelTopup">Batal</button>
+      <button class="modal-btn confirm" id="confirmTopup">Konfirmasi</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== Modal: QRIS Payment ========== -->
+<div class="modal-overlay" id="qrisModal">
+  <div class="modal qr-modal">
+    <h3 style="margin-bottom:14px;">Pembayaran QRIS</h3>
+    <div class="qr-wrap">
+      <div class="qr-loading" id="qrLoading">
+        <div class="spinner"></div>
+      </div>
+      <img id="qrImage" src="" alt="QR Code" style="display:none;">
+    </div>
+    <div class="qr-amount" id="qrAmount">Rp—</div>
+    <div class="qr-meta">
+      <div class="row"><span>ID Transaksi</span><strong id="qrTrxId">—</strong></div>
+      <div class="row"><span>Merchant</span><strong id="qrMerchant">—</strong></div>
+      <div class="row warn"><span>Berlaku sampai</span><strong id="qrExpires">—</strong></div>
+    </div>
+    <div class="qr-status pending" id="qrStatus">
+      <span class="pulse"></span>
+      <span id="qrStatusText">Menunggu pembayaran...</span>
+    </div>
+    <div class="qr-countdown">
+      Sisa waktu: <strong id="qrCountdown">--:--</strong>
+    </div>
+    <div class="modal-actions">
+      <button class="modal-btn cancel" id="closeQr">Tutup</button>
+      <button class="modal-btn confirm" id="simulatePay" style="display:none;">
+        Simulasi Bayar
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== Modal: Refresh Token (Admin) ========== -->
+<div class="modal-overlay" id="resetTokensModal">
+  <div class="modal reset-modal">
+    <div class="reset-icon">
+      <svg class="ic-reset"><use href="#ic-refresh"/></svg>
+    </div>
+    <h3>Refresh Semua Token</h3>
+    <p class="reset-desc">
+      Reset token <strong>semua user</strong> ke nilai yang dipilih.
+      Tindakan ini tidak bisa dibatalkan.
+    </p>
+    <div class="reset-options">
+      <label class="reset-option">
+        <input type="radio" name="resetMode" value="zero" checked>
+        <div class="ro-content">
+          <div class="ro-title">Reset ke 0</div>
+          <div class="ro-sub">Semua user mulai dari 0 token</div>
+        </div>
+      </label>
+      <label class="reset-option">
+        <input type="radio" name="resetMode" value="custom">
+        <div class="ro-content">
+          <div class="ro-title">Set ke nilai tertentu</div>
+          <div class="ro-sub">Semua user dapat jumlah token sama</div>
+        </div>
+      </label>
+    </div>
+    <div class="form-group" id="customTokenWrap" style="display:none;">
+      <label>Jumlah Token</label>
+      <input type="number" id="customTokenValue" placeholder="Contoh: 100" min="0">
+    </div>
+    <div class="reset-progress" id="resetProgress" style="display:none;">
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-text" id="progressText">Memproses 0/0...</div>
+    </div>
+    <div class="modal-actions">
+      <button class="modal-btn cancel" id="cancelReset">Batal</button>
+      <button class="modal-btn confirm" id="confirmReset">Konfirmasi</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== Modal: Atur Token User (Admin) ========== -->
+<div class="modal-overlay" id="setTokenModal">
+  <div class="modal reset-modal">
+    <div class="reset-icon">
+      <svg class="ic-reset"><use href="#ic-gear"/></svg>
+    </div>
+    <h3>Atur Token User</h3>
+    <p class="reset-desc">
+      Ubah jumlah token untuk <strong id="stUserEmail">—</strong>
+    </p>
+    <div class="token-current-info">
+      Token sekarang: <strong id="stCurrent">0</strong>
+    </div>
+    <div class="form-group">
+      <label>Token Baru</label>
+      <input type="number" id="stInput" placeholder="Contoh: 1000000" min="0">
+    </div>
+    <div class="quick-tokens">
+      <button class="qt-btn" onclick="setQuickToken(100)">100</button>
+      <button class="qt-btn" onclick="setQuickToken(1000)">1.000</button>
+      <button class="qt-btn" onclick="setQuickToken(10000)">10.000</button>
+      <button class="qt-btn" onclick="setQuickToken(100000)">100.000</button>
+      <button class="qt-btn primary" onclick="setQuickToken(1000000)">1 JUTA</button>
+    </div>
+    <div class="reset-options" style="margin-top:12px;">
+      <label class="reset-option">
+        <input type="radio" name="setTokenMode" value="replace" checked>
+        <div class="ro-content">
+          <div class="ro-title">Ganti (set)</div>
+          <div class="ro-sub">Timpa token jadi nilai baru</div>
+        </div>
+      </label>
+      <label class="reset-option">
+        <input type="radio" name="setTokenMode" value="add">
+        <div class="ro-content">
+          <div class="ro-title">Tambah (+)</div>
+          <div class="ro-sub">Tambahkan ke token sekarang</div>
+        </div>
+      </label>
+    </div>
+    <div class="modal-actions">
+      <button class="modal-btn cancel" id="cancelSetToken">Batal</button>
+      <button class="modal-btn confirm" id="confirmSetToken">Simpan</button>
+    </div>
+  </div>
+</div>
+
+<!-- ========== Main ========== -->
+<main class="main-container">
+    <!-- ===== LOGIN ===== -->
+  <section class="login-view" id="loginView">
+    <div class="login-card">
+      <div class="avatar">
+        <svg viewBox="0 0 64 64" class="avatar-svg">
+          <defs>
+            <linearGradient id="gLogin" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="100%" stop-color="#d0c8ff"/>
+            </linearGradient>
+          </defs>
+          <path d="M32 6 L54 14 V30 C54 44 44 54 32 58 C20 54 10 44 10 30 V14 Z"
+                fill="none" stroke="url(#gLogin)" stroke-width="3" stroke-linejoin="round"/>
+          <rect x="24" y="28" width="16" height="14" rx="2"
+                fill="none" stroke="url(#gLogin)" stroke-width="3"/>
+          <path d="M27 28 V24 a5 5 0 0 1 10 0 v4"
+                fill="none" stroke="url(#gLogin)" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="32" cy="35" r="2" fill="url(#gLogin)"/>
+        </svg>
+      </div>
+      <h1>AI Promair</h1>
+      <p class="subtitle">Login untuk masuk ke panel</p>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="emailInput" placeholder="email@example.com" autocomplete="email">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <div class="input-wrap">
+          <input type="password" id="passwordInput" placeholder="••••••••" autocomplete="current-password">
+          <button class="pw-toggle" id="pwToggle1" type="button" aria-label="Show password">
+            <svg class="ic ic-sm"><use href="#ic-eye"/></svg>
+          </button>
+        </div>
+      </div>
+      <button class="btn-primary" id="loginBtn">Login</button>
+      <div class="auth-links">
+        <button class="link-btn" id="goForgot">Lupa Password?</button>
+        <span class="link-sep">·</span>
+        <button class="link-btn" id="goRegister">Buat Akun</button>
+      </div>
+      <div class="error-msg" id="errorMsg"></div>
+    </div>
+  </section>
+
+  <!-- ===== REGISTER ===== -->
+  <section class="login-view" id="registerView" style="display:none;">
+    <div class="login-card">
+      <div class="avatar">
+        <svg viewBox="0 0 64 64" class="avatar-svg">
+          <defs>
+            <linearGradient id="gReg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="100%" stop-color="#d0c8ff"/>
+            </linearGradient>
+          </defs>
+          <circle cx="28" cy="24" r="10" fill="none" stroke="url(#gReg)" stroke-width="3"/>
+          <path d="M10 52 C10 42 18 36 28 36 C38 36 46 42 46 52"
+                fill="none" stroke="url(#gReg)" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="48" cy="42" r="10" fill="#6c5ce7"/>
+          <path d="M48 37 v10 M43 42 h10" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h1>Buat Akun</h1>
+      <p class="subtitle">Daftar untuk mulai menggunakan AI Promair</p>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="regEmail" placeholder="email@example.com" autocomplete="email">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <div class="input-wrap">
+          <input type="password" id="regPassword" placeholder="Minimal 6 karakter" autocomplete="new-password">
+          <button class="pw-toggle" id="pwToggle2" type="button" aria-label="Show password">
+            <svg class="ic ic-sm"><use href="#ic-eye"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Ulangi Password</label>
+        <input type="password" id="regPassword2" placeholder="Ketik ulang password" autocomplete="new-password">
+      </div>
+      <button class="btn-primary" id="registerBtn">Daftar</button>
+      <div class="auth-links">
+        <button class="link-btn" id="backToLogin1">← Kembali ke Login</button>
+      </div>
+      <div class="error-msg" id="regError"></div>
+    </div>
+  </section>
+
+  <!-- ===== FORGOT PASSWORD ===== -->
+  <section class="login-view" id="forgotView" style="display:none;">
+    <div class="login-card">
+      <div class="avatar">
+        <svg viewBox="0 0 64 64" class="avatar-svg">
+          <defs>
+            <linearGradient id="gForgot" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="100%" stop-color="#d0c8ff"/>
+            </linearGradient>
+          </defs>
+          <rect x="10" y="20" width="44" height="30" rx="4"
+                fill="none" stroke="url(#gForgot)" stroke-width="3"/>
+          <path d="M10 24 L32 38 L54 24"
+                fill="none" stroke="url(#gForgot)" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="46" cy="46" r="9" fill="#6c5ce7"/>
+          <path d="M44 46 v3 M48 46 v3 M46 42 v3"
+                stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h1>Lupa Password</h1>
+      <p class="subtitle">Kami akan kirim link reset ke email Anda</p>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="forgotEmail" placeholder="email@example.com" autocomplete="email">
+      </div>
+      <button class="btn-primary" id="forgotBtn">Kirim Link Reset</button>
+      <div class="auth-links">
+        <button class="link-btn" id="backToLogin2">← Kembali ke Login</button>
+      </div>
+      <div class="error-msg" id="forgotMsg"></div>
+    </div>
+  </section>
+
+  <!-- ===== ADMIN PANEL ===== -->
+  <section class="panel-view" id="adminView">
+    <div class="welcome-bar admin">
+      <div class="greeting">Admin · <span id="adminEmail">—</span></div>
+      <div class="welcome-avatar admin" id="adminWelcomeAvatar">A</div>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Total Users</div>
+        <div class="stat-value admin" id="adminUsers">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Token</div>
+        <div class="stat-value accent" id="adminTokens">—</div>
+      </div>
+    </div>
+    <div class="section-title">Quick Actions</div>
+    <div class="admin-actions">
+      <button class="action-btn" onclick="alert('Tambah user')">
+        <svg class="ic"><use href="#ic-users"/></svg> Tambah User
+      </button>
+      <button class="action-btn" id="openResetTokens">
+        <svg class="ic"><use href="#ic-refresh"/></svg> Refresh Token
+      </button>
+      <button class="action-btn" onclick="alert('Transaksi')">
+        <svg class="ic"><use href="#ic-card"/></svg> Transaksi
+      </button>
+      <button class="action-btn" onclick="alert('Laporan')">
+        <svg class="ic"><use href="#ic-report"/></svg> Laporan
+      </button>
+    </div>
+    <div class="section-title">Daftar User</div>
+    <div class="user-list" id="userList">
+      <div class="user-row"><div class="u-info"><div class="u-email">—</div><div class="u-meta">Memuat...</div></div></div>
+    </div>
+    <div class="section-title">Top Up Pending</div>
+    <div class="user-list" id="topupPendingList">
+      <div class="user-row"><div class="u-info"><div class="u-meta">Memuat...</div></div></div>
+    </div>
+    <div class="footer-note">Admin Panel · AI Promair v1.0</div>
+  </section>
+
+  <!-- ===== USER PANEL ===== -->
+  <section class="panel-view" id="userView">
+    <div class="welcome-bar">
+      <div class="greeting">Halo, <span id="userEmail">—</span></div>
+      <div class="welcome-avatar" id="userWelcomeAvatar">U</div>
+    </div>
+    <div class="token-card">
+      <div class="t-label">
+        Token Anda
+        <span id="tokenBadge" class="badge-free" style="display:none;">GRATIS</span>
+      </div>
+      <div class="t-value" id="userTokens">0</div>
+      <div class="t-sub">Gunakan token untuk chat AI</div>
+    </div>
+
+    <div class="section-title">Chat AI</div>
+    <button class="action-btn" onclick="openChat()" style="width:100%;padding:18px;">
+      <svg class="ic"><use href="#ic-chat"/></svg> Mulai Chat AI
+    </button>
+
+    <div class="section-title" style="margin-top:20px;">Paket Akses Provider</div>
+    <div class="provider-list" id="providerList"></div>
+
+    <div class="footer-note">User Panel · AI Promair v1.0</div>
+  </section>
+
+  <!-- ===== TOP UP VIEW ===== -->
+  <section class="panel-view" id="topupView">
+    <div class="welcome-bar">
+      <div class="greeting">Top Up <span>Token</span></div>
+      <div class="welcome-avatar" id="topupAvatar">U</div>
+    </div>
+    <div class="token-card">
+      <div class="t-label">Token Anda Sekarang</div>
+      <div class="t-value" id="topupCurrentTokens">0</div>
+      <div class="t-sub">Pilih paket di bawah untuk menambah</div>
+    </div>
+    <div class="section-title">Pilih Paket</div>
+    <div class="plan-list">
+      <div class="plan-card" data-amount="100" data-price="30000" onclick="pickTopupPlan(this)">
+        <div class="plan-info">
+          <div class="plan-tokens">100 <small>Token</small></div>
+          <div class="plan-desc">Ringan</div>
+        </div>
+        <div class="plan-price">30<small>rb</small></div>
+      </div>
+      <div class="plan-card featured" data-amount="180" data-price="50000" onclick="pickTopupPlan(this)">
+        <div class="plan-info">
+          <div class="plan-tokens">180 <small>Token</small></div>
+          <div class="plan-desc">Terpopuler</div>
+        </div>
+        <div class="plan-price">50<small>rb</small></div>
+      </div>
+      <div class="plan-card" data-amount="350" data-price="75000" onclick="pickTopupPlan(this)">
+        <div class="plan-info">
+          <div class="plan-tokens">350 <small>Token</small></div>
+          <div class="plan-desc">Hemat</div>
+        </div>
+        <div class="plan-price">75<small>rb</small></div>
+      </div>
+    </div>
+    <div class="section-title">Metode Pembayaran</div>
+    <div class="pay-methods">
+      <button class="pay-method active" data-method="qris" onclick="pickPayMethod(this)">
+        <svg class="ic"><use href="#ic-card"/></svg>
+        <span>QRIS</span>
+      </button>
+    </div>
+    <button class="btn-primary" id="submitTopup" style="margin-top:8px;">
+      Lanjut ke Pembayaran
+    </button>
+    <div class="section-title" style="margin-top:24px;">Riwayat Top Up</div>
+    <div class="user-list" id="topupHistory">
+      <div class="user-row"><div class="u-info"><div class="u-meta">Belum ada transaksi</div></div></div>
+    </div>
+    <div class="footer-note">Top Up · AI Promair v1.0</div>
+  </section>
+
+  <!-- ===== AI MODELS VIEW ===== -->
+  <section class="panel-view" id="modelsView">
+    <div class="welcome-bar">
+      <div class="greeting">Pilih <span>Model AI</span></div>
+      <div class="welcome-avatar" id="modelsAvatar">U</div>
+    </div>
+
+    <div class="token-card">
+      <div class="t-label">Model Aktif</div>
+      <div class="t-value" id="activeModelName" style="font-size:22px;">—</div>
+      <div class="t-sub" id="activeModelProvider">Belum dipilih</div>
+    </div>
+
+    <div class="section-title">Semua Model Tersedia</div>
+    <div class="model-list" id="modelList"></div>
+
+    <div class="footer-note">AI Models · AI Promair v1.0</div>
+  </section>
+
+  <!-- ===== CHAT VIEW ===== -->
+  <section class="chat-view" id="chatView">
+    <div class="chat-wrap">
+      <div class="chat-header">
+        <div>
+          <div class="ch-title">AI Chat</div>
+          <span class="ch-model" id="chatActiveModel">—</span>
+        </div>
+        <div class="ch-token">Token: <strong id="chatTokens">0</strong></div>
+      </div>
+      <div class="chat-messages" id="chatMessages">
+        <div class="chat-empty">
+          <div class="icon">
+            <svg viewBox="0 0 24 24" width="40" height="40" style="color:var(--accent);opacity:0.5;">
+              <use href="#ic-chat"/>
+            </svg>
+          </div>
+          <div>Mulai percakapan dengan AI Promair</div>
+        </div>
+      </div>
+      <div class="chat-input-wrap">
+        <div class="chat-input-box">
+          <textarea id="chatInput" placeholder="Tulis pesan..." rows="1"></textarea>
+          <button class="chat-send-btn" id="chatSend" disabled>
+            <svg class="ic"><use href="#ic-send"/></svg>
+          </button>
+        </div>
+        <div class="chat-hint">Setiap pesan mengurangi 1 token</div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script src="app-part1.js"></script>
+<script src="app-part2.js"></script>
+<script src="app-part3.js"></script>
+<script src="app-part4.js"></script>
+<script src="app-part5.js"></script>
+</body>
+</html>
